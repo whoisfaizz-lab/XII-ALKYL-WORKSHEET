@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worksheet: Alkyl Halides (30 MCQs) | Examify</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+
+        .print-only { display: none; }
+
+        @media print {
+            body { background-color: white; }
+            .no-print { display: none !important; }
+            .print-only { display: block; }
+            .shadow-xl { box-shadow: none !important; }
+            .bg-white { background-color: white !important; }
+            input[type="radio"] { -webkit-print-color-adjust: exact; }
+            .question-container { break-inside: avoid; }
+        }
+
+        .option-label {
+            transition: all 0.2s;
+        }
+        .option-label:hover {
+            background-color: #f0f9ff;
+        }
+        input[type="radio"]:checked + .option-label {
+            background-color: #e0f2fe;
+            border-color: #3b82f6;
+            color: #1e40af;
+            font-weight: 600;
+        }
+        
+        .correct-answer {
+            background-color: #dcfce7 !important; /* green-100 */
+            border-color: #22c55e !important; /* green-500 */
+            color: #166534 !important; /* green-800 */
+        }
+        
+        .incorrect-answer {
+            background-color: #fee2e2 !important; /* red-100 */
+            border-color: #ef4444 !important; /* red-500 */
+            color: #991b1b !important; /* red-800 */
+        }
+    </style>
+</head>
+<body class="p-2 md:p-6">
+
+    <div class="max-w-5xl mx-auto bg-white rounded-xl shadow-xl overflow-hidden border border-gray-200">
+        
+        <!-- Header -->
+        <div class="bg-indigo-900 text-white p-6 md:p-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <h2 class="text-indigo-300 font-semibold tracking-wider text-sm uppercase mb-1">Examify &bull; Nishan Batch XII</h2>
+                    <h1 class="text-2xl md:text-3xl font-bold">Chemistry Worksheet: Alkyl Halides</h1>
+                    <p class="text-indigo-200 text-sm mt-1">Based on AKUEB SLOs (17.1 - 17.4)</p>
+                </div>
+                <div class="bg-indigo-800 rounded px-4 py-2 text-center min-w-[100px]">
+                    <span class="block text-xs text-indigo-300 uppercase">Total Marks</span>
+                    <span class="text-2xl font-bold">30</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student Details Input -->
+        <div class="p-6 border-b border-gray-200 bg-gray-50">
+            <h3 class="text-gray-700 font-bold mb-3 uppercase text-sm">Student Details</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm text-gray-600 mb-1">Full Name <span class="text-red-500">*</span></label>
+                    <input type="text" id="studentName" class="w-full border border-gray-300 rounded p-2 focus:outline-none focus:border-indigo-500" placeholder="Enter your name">
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-600 mb-1">Roll Number</label>
+                    <input type="text" id="rollNumber" class="w-full border border-gray-300 rounded p-2 focus:outline-none focus:border-indigo-500" placeholder="e.g. 12345">
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Container -->
+        <form id="quizForm" class="p-6 md:p-8 space-y-8">
+            <!-- Questions will be injected here by JavaScript -->
+        </form>
+
+        <!-- Footer / Controls -->
+        <div class="bg-gray-50 border-t border-gray-200 p-6 flex flex-col items-center gap-4 no-print">
+            
+            <div id="resultArea" class="hidden w-full max-w-2xl text-center mb-4 p-4 bg-indigo-50 rounded-lg border border-indigo-200">
+                <h3 class="text-xl font-bold text-indigo-900">Your Score: <span id="scoreValue" class="text-3xl text-indigo-600">0</span> / 30</h3>
+                <p id="feedbackMessage" class="text-gray-600 text-sm mt-1"></p>
+                
+                <button onclick="sendToWhatsApp()" class="mt-4 bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-bold shadow-lg flex items-center justify-center gap-2 mx-auto transition transform hover:-translate-y-1">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i> Send Result to Instructor
+                </button>
+                <p class="text-xs text-gray-500 mt-2">Sends result to 03108447871</p>
+            </div>
+
+            <div class="flex gap-4 w-full justify-center">
+                <button type="button" onclick="window.print()" class="px-6 py-3 border border-gray-300 bg-white text-gray-700 rounded hover:bg-gray-100 font-semibold transition">
+                    <i class="fa-solid fa-print mr-2"></i> Print
+                </button>
+                <button type="button" onclick="checkAnswers()" id="submitBtn" class="px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded font-bold shadow-lg transition transform hover:-translate-y-0.5">
+                    Submit Worksheet
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Question Data
+        const questions = [
+            // 17.1 Alkyl Halides (Naming, Properties, Prep)
+            {
+                q: "Which alkyl halide has the highest boiling point?",
+                options: ["CH₃F", "CH₃Cl", "CH₃Br", "CH₃I"],
+                answer: "d"
+            },
+            {
+                q: "The IUPAC name for CH₂=CH-Cl is:",
+                options: ["Vinyl chloride", "Chloroethene", "1-chloroethane", "Allyl chloride"],
+                answer: "b"
+            },
+            {
+                q: "Which reagent is best for preparing alkyl chlorides from alcohols with clean byproducts (gas)?",
+                options: ["HCl / ZnCl₂", "PCl₅", "SOCl₂", "NaCl"],
+                answer: "c"
+            },
+            {
+                q: "The bond energy is lowest for which carbon-halogen bond?",
+                options: ["C-F", "C-Cl", "C-Br", "C-I"],
+                answer: "d"
+            },
+            {
+                q: "Which alcohol reacts fastest with Lucas Reagent (HCl + ZnCl₂)?",
+                options: ["Methanol", "Primary alcohol", "Secondary alcohol", "Tertiary alcohol"],
+                answer: "d"
+            },
+            {
+                q: "In the reaction of Ethanol with PCl₅, the byproducts are:",
+                options: ["PCl₃ + Cl₂", "POCl₃ + HCl", "H₃PO₃ + HCl", "POCl₂ + H₂"],
+                answer: "b"
+            },
+            
+            // 17.2 Nucleophilic Substitution (SN1/SN2)
+            {
+                q: "The rate of an SN2 reaction depends on:",
+                options: ["Substrate only", "Nucleophile only", "Both substrate and nucleophile", "Solvent only"],
+                answer: "c"
+            },
+            {
+                q: "Which solvent favors SN1 reactions?",
+                options: ["Non-polar", "Polar aprotic", "Polar protic", "Ether"],
+                answer: "c"
+            },
+            {
+                q: "In SN2 mechanism, the nucleophile attacks from:",
+                options: ["The front side", "The back side", "Both sides", "Randomly"],
+                answer: "b"
+            },
+            {
+                q: "Which alkyl halide is most reactive towards SN1 reaction?",
+                options: ["Methyl chloride", "Primary alkyl halide", "Secondary alkyl halide", "Tertiary alkyl halide"],
+                answer: "d"
+            },
+            {
+                q: "The intermediate formed in an SN1 reaction is:",
+                options: ["Transition state", "Carbanion", "Carbocation", "Free radical"],
+                answer: "c"
+            },
+            {
+                q: "Retention of configuration is rarely observed in pure form, but 100% Inversion of configuration is a characteristic of:",
+                options: ["SN1", "SN2", "E1", "E2"],
+                answer: "b"
+            },
+            {
+                q: "Which is the best leaving group among halogens?",
+                options: ["F⁻", "Cl⁻", "Br⁻", "I⁻"],
+                answer: "d"
+            },
+            {
+                q: "In the reaction CH₃Cl + OH⁻ → CH₃OH + Cl⁻, the molecularity is:",
+                options: ["1", "2", "0", "3"],
+                answer: "b"
+            },
+            {
+                q: "Which compound will not undergo SN2 reaction easily due to steric hindrance?",
+                options: ["CH₃Br", "CH₃CH₂Br", "(CH₃)₂CHBr", "(CH₃)₃CBr"],
+                answer: "d"
+            },
+            
+            // 17.3 Elimination (E1/E2)
+            {
+                q: "Dehydrohalogenation of alkyl halides results in the formation of:",
+                options: ["Alkanes", "Alkenes", "Alkynes", "Alcohols"],
+                answer: "b"
+            },
+            {
+                q: "According to Saytzeff's (Zaitsev's) rule, the major product in elimination is the:",
+                options: ["Least substituted alkene", "Most substituted alkene", "Alkane", "Alcohol"],
+                answer: "b"
+            },
+            {
+                q: "The reagent used for dehydrohalogenation is:",
+                options: ["Aqueous KOH", "Alcoholic KOH", "Dilute H₂SO₄", "Aqueous NaOH"],
+                answer: "b"
+            },
+            {
+                q: "E2 mechanism involves:",
+                options: ["Formation of carbocation", "Two steps", "Simultaneous removal of H and Halogen", "Rearrangement"],
+                answer: "c"
+            },
+            {
+                q: "Which alkyl halide reacts fastest in E2 elimination?",
+                options: ["Primary", "Secondary", "Tertiary", "Methyl"],
+                answer: "c"
+            },
+            {
+                q: "For an E2 reaction, the leaving group and the hydrogen to be removed must be:",
+                options: ["Syn-planar", "Anti-periplanar", "Perpendicular", "On the same carbon"],
+                answer: "b"
+            },
+            {
+                q: "In competition between Substitution and Elimination, high temperature favors:",
+                options: ["Substitution", "Elimination", "Both equally", "None"],
+                answer: "b"
+            },
+            
+            // 17.4 Grignard Reagent
+            {
+                q: "Grignard reagents are organometallic compounds containing:",
+                options: ["Carbon-Oxygen bond", "Carbon-Magnesium bond", "Carbon-Sodium bond", "Carbon-Chlorine bond"],
+                answer: "b"
+            },
+            {
+                q: "Which solvent is used to prepare Grignard Reagent to prevent reaction with moisture?",
+                options: ["Ethanol", "Water", "Dry Ether", "Benzene"],
+                answer: "c"
+            },
+            {
+                q: "Reaction of Methyl Magnesium Bromide with water yields:",
+                options: ["Methanol", "Methane", "Ethanol", "Ethane"],
+                answer: "b"
+            },
+            {
+                q: "Grignard reagent reacts with Formaldehyde (Methanal) followed by acid hydrolysis to give:",
+                options: ["Primary Alcohol", "Secondary Alcohol", "Tertiary Alcohol", "Ketone"],
+                answer: "a"
+            },
+            {
+                q: "To prepare 2-Propanol (Secondary alcohol) using Grignard reagent, you should react it with:",
+                options: ["Formaldehyde", "Acetaldehyde", "Acetone", "CO₂"],
+                answer: "b"
+            },
+            {
+                q: "Reaction of Grignard reagent with Acetone (Propanone) yields:",
+                options: ["Primary alcohol", "Secondary alcohol", "Tertiary alcohol", "Carboxylic acid"],
+                answer: "c"
+            },
+            {
+                q: "Reaction of R-Mg-X with CO₂ followed by hydrolysis gives:",
+                options: ["Aldehyde", "Ketone", "Carboxylic Acid", "Ester"],
+                answer: "c"
+            },
+            {
+                q: "What is the formula of Ethyl Magnesium Bromide?",
+                options: ["CH₃MgBr", "C₂H₅MgBr", "C₂H₅Br", "MgBr₂"],
+                answer: "b"
+            }
+        ];
+
+        // WhatsApp Configuration
+        const INSTRUCTOR_NUMBER = "923108447871"; // Pakistan code 92, remove 0
+
+        // Render Questions
+        const quizForm = document.getElementById('quizForm');
+        
+        questions.forEach((item, index) => {
+            const qNum = index + 1;
+            const html = `
+                <div class="question-container p-4 rounded-lg bg-white border border-gray-200" id="q${qNum}-block" data-answer="${item.answer}">
+                    <div class="flex gap-3">
+                        <span class="bg-indigo-100 text-indigo-800 font-bold w-8 h-8 flex items-center justify-center rounded-full text-sm flex-shrink-0 mt-0.5">${qNum}</span>
+                        <div class="w-full">
+                            <p class="text-gray-800 font-medium text-lg mb-3">${item.q}</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                ${['a','b','c','d'].map((opt, i) => `
+                                    <label class="cursor-pointer relative group">
+                                        <input type="radio" name="q${qNum}" value="${opt}" class="sr-only">
+                                        <div class="option-label border border-gray-300 rounded-lg p-3 group-hover:border-indigo-400 flex items-center">
+                                            <span class="w-6 font-bold text-gray-500 uppercase text-sm mr-2">${opt})</span>
+                                            ${item.options[i]}
+                                        </div>
+                                    </label>
+                                `).join('')}
+                            </div>
+                            <div class="feedback hidden mt-3 p-3 rounded-lg text-sm bg-gray-50"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            quizForm.innerHTML += html;
+        });
+
+        function checkAnswers() {
+            const studentName = document.getElementById('studentName').value.trim();
+            if(!studentName) {
+                alert("Please enter your Name at the top before submitting.");
+                document.getElementById('studentName').focus();
+                return;
+            }
+
+            let score = 0;
+            const blocks = document.querySelectorAll('.question-container');
+
+            blocks.forEach(block => {
+                const correctAnswer = block.getAttribute('data-answer');
+                const selected = block.querySelector('input[type="radio"]:checked');
+                const feedback = block.querySelector('.feedback');
+                const labels = block.querySelectorAll('.option-label');
+                
+                // Reset styles
+                labels.forEach(l => {
+                    l.classList.remove('correct-answer', 'incorrect-answer');
+                    // Remove icons if re-checking
+                    const icon = l.querySelector('i');
+                    if(icon) icon.remove();
+                });
+
+                if (selected) {
+                    const userVal = selected.value;
+                    const selectedLabel = selected.nextElementSibling;
+
+                    if (userVal === correctAnswer) {
+                        score++;
+                        selectedLabel.classList.add('correct-answer');
+                        selectedLabel.innerHTML += ' <i class="fa-solid fa-check ml-auto text-green-700"></i>';
+                        feedback.innerHTML = '<span class="text-green-700 font-bold">Correct!</span>';
+                        feedback.className = "feedback mt-3 p-3 rounded-lg text-sm bg-green-50 border border-green-200";
+                    } else {
+                        selectedLabel.classList.add('incorrect-answer');
+                        selectedLabel.innerHTML += ' <i class="fa-solid fa-xmark ml-auto text-red-700"></i>';
+                        
+                        // Highlight correct one
+                        const correctInput = block.querySelector(`input[value="${correctAnswer}"]`);
+                        if(correctInput) {
+                            correctInput.nextElementSibling.classList.add('correct-answer');
+                            correctInput.nextElementSibling.innerHTML += ' <i class="fa-solid fa-check ml-auto text-green-700"></i>';
+                        }
+                        feedback.innerHTML = `<span class="text-red-700 font-bold">Incorrect.</span> The correct answer was option ${correctAnswer.toUpperCase()}.`;
+                        feedback.className = "feedback mt-3 p-3 rounded-lg text-sm bg-red-50 border border-red-200";
+                    }
+                } else {
+                    // Not answered
+                    const correctInput = block.querySelector(`input[value="${correctAnswer}"]`);
+                    if(correctInput) {
+                        correctInput.nextElementSibling.classList.add('bg-yellow-50', 'border-yellow-400');
+                    }
+                    feedback.innerHTML = `<span class="text-yellow-700 font-bold">Skipped.</span> Correct answer: ${correctAnswer.toUpperCase()}`;
+                    feedback.className = "feedback mt-3 p-3 rounded-lg text-sm bg-yellow-50 border border-yellow-200";
+                }
+                feedback.classList.remove('hidden');
+            });
+
+            // Display Results
+            document.getElementById('scoreValue').innerText = score;
+            
+            // Generate simple feedback message
+            let msg = "";
+            if(score === 30) msg = "Perfect Score! Outstanding work!";
+            else if(score > 24) msg = "Excellent job! You have a strong grasp of the concepts.";
+            else if(score > 15) msg = "Good effort. Review the incorrect answers to improve.";
+            else msg = "Please review Chapter 17 carefully and try again.";
+            
+            document.getElementById('feedbackMessage').innerText = msg;
+
+            const resultArea = document.getElementById('resultArea');
+            resultArea.classList.remove('hidden');
+            resultArea.scrollIntoView({ behavior: 'smooth' });
+            
+            // Hide submit button to prevent double submission logic confusion (optional)
+            document.getElementById('submitBtn').classList.add('hidden');
+        }
+
+        function sendToWhatsApp() {
+            const name = document.getElementById('studentName').value.trim();
+            const rollNo = document.getElementById('rollNumber').value.trim() || "N/A";
+            const score = document.getElementById('scoreValue').innerText;
+            
+            if(!name) {
+                alert("Please enter your name.");
+                return;
+            }
+
+            const message = `*Chemistry Worksheet Submission* %0A` +
+                            `*Batch:* Nishan XII %0A` +
+                            `*Topic:* Alkyl Halides (Ch 17) %0A` +
+                            `---------------------------%0A` +
+                            `*Student:* ${name} %0A` +
+                            `*Roll No:* ${rollNo} %0A` +
+                            `*Score:* ${score} / 30 %0A` +
+                            `---------------------------%0A` +
+                            `_Submitted via Examify Web Portal_`;
+
+            const url = `https://wa.me/${INSTRUCTOR_NUMBER}?text=${message}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
